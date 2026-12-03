@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>आराधना की रसोई</title>
+<style>
+  :root {
+    --orange-1: #ff7722;
+    --orange-2: #ef5814;
+    --orange-3: #d9480f;
+    --bg: #f6f2ec;
+    --card: #ffffff;
+    --ink: #1e222d;
+    --muted: #6b7280;
+    --border: #e6dfd5;
+    --accent: #f25c19;
+    --green: #16a34a;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, sans-serif;
+    padding-bottom: 36px;
+  }
+
+  /* 1. ऊपर का ऑरेंज हेडर + ऑरेंज आइकॉन पट्टी */
+  .top-shell {
+    background: linear-gradient(180deg, var(--orange-1) 0%, var(--orange-2) 68%, var(--orange-3) 100%);
+    padding: 14px 12px 16px;
+    color: #fff;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    box-shadow: 0 5px 16px rgba(239, 88, 20, 0.28);
+  }
+  .hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .kid-logo {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    border: 2.5px solid rgba(255,255,255,0.9);
+    object-fit: cover;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .hero-center {
+    flex: 1;
+    min-width: 0;
+  }
+  .title-one-line {
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .subtitle-book {
+    font-size: 12px;
+    opacity: 0.96;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .btn-update {
+    background: rgba(255,255,255,0.22);
+    border: 1px solid rgba(255,255,255,0.6);
+    color: #fff;
+    border-radius: 12px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .search-bar-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1;
+    background: #fff;
+    color: var(--ink);
+    border: none;
+    border-radius: 13px;
+    padding: 11px 12px;
+    font-size: 14px;
+    outline: none;
+    min-width: 0;
+  }
+  .btn-new-recipe {
+    background: #fff4d2;
+    color: #9a3412;
+    border: none;
+    border-radius: 13px;
+    padding: 11px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ऑरेंज आइकॉन लाइन (किराना, मैरिज वरमाला, होम राशन, भोग, टेंट हाउस, आराधना की रसोई) */
+  .orange-icon-bar {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 13px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+  }
+  .o-tile {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 14px;
+    padding: 8px 2px 7px;
+    text-align: center;
+    cursor: pointer;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .o-tile:active { transform: scale(0.96); }
+  .o-tile.active {
+    background: #ffffff;
+    color: #d9480f;
+    border-color: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+  }
+  .o-tile .ic-emoji { font-size: 20px; line-height: 1; }
+  .o-tile .ic-svg { width: 24px; height: 24px; display: block; }
+  .o-tile .ic-kid {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .o-tile.active .ic-kid { border-color: #f25c19; }
+  .o-tile .ic-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* नीचे का डायनामिक एरिया — क्लिक करने पर ही खुलेगा */
+  .dynamic-area {
+    padding: 12px 14px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .idle-hint {
+    background: #fff;
+    border: 1.5px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+    color: #7c2d12;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .panel-view { display: none; }
+  .panel-view.active { display: block; }
+
+  /* रसोई रेसिपी टेम्पलेट (स्क्रीनशॉट 14606444705_y.jpg के अनुसार) */
+  .cat-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 8px;
+  }
+  .cat-chip {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .cat-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .meta-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 2px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .r-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    cursor: pointer;
+  }
+  .r-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .r-emoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff3e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+  .fav-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+  }
+  .r-tag {
+    display: inline-block;
+    background: #fff1e6;
+    color: #ea580c;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .r-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .r-foot {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* अन्य टूल्स (किराना, मैरिज, होम राशन, भोग, टेंट हाउस) के लिए साफ़ कार्ड */
+  .tool-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .tc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    gap: 8px;
+  }
+  .tc-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #c2410c;
+  }
+  .tc-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .l-input, .l-select {
+    background: #faf8f5;
+    border: 1px solid #d6cfc4;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  .l-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .l-btn-soft {
+    background: #fff1e6;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+  }
+  .l-btn-wa {
+    background: #16a34a;
+    color: #fff;
+  }
+  .k-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #faf8f5;
+    border: 1px solid #e7e0d6;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+    gap: 6px;
+  }
+  .k-item.checked {
+    background: #f0fdf4;
+    border-color: #4ade80;
+  }
+  .cat-strip {
+    background: #fff1e6;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin: 10px 0 4px;
+  }
+  table.ltbl {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.ltbl th, table.ltbl td {
+    padding: 7px 5px;
+    border-bottom: 1px solid #ede7de;
+    font-size: 12px;
+    text-align: left;
+  }
+  table.ltbl th { color: var(--muted); }
+  table.ltbl td.num { text-align: right; font-weight: 700; color: #15803d; }
+  table.ltbl input {
+    width: 60px;
+    padding: 4px 6px;
+    font-size: 12px;
+    border: 1px solid #d6cfc4;
+    border-radius: 7px;
+    text-align: right;
+    background: #fff;
+  }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.68);
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 16px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 84vh;
+    overflow-y: auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== शीर्ष ऑरेंज हेडर + ऑरेंज आइकॉन लाइन ==================== -->
+<div class="top-shell">
+  <div class="hero-row">
+    <img src="aradhana_kid_icon.png" class="kid-logo" alt="आराधना की रसोई">
+    <div class="hero-center">
+      <div class="title-one-line">आराधना की रसोई</div>
+      <div class="subtitle-book">संपूर्ण भारतीय रेसिपी बुक<br><b>वर्ज़न 2</b><br><span style="font-size:13px;font-weight:800;">2.2</span></div>
+    </div>
+    <button class="btn-update" onclick="checkUpdate()">↻ अपडेट चेक</button>
+  </div>
+
+  <div class="search-bar-row">
+    <input type="text" id="recipeSearch" class="search-box" placeholder="रेसिपी या सामग्री खोजें (जैसे: पनीर, आलू...)" oninput="onSearchInput()">
+    <button class="btn-new-recipe" onclick="triggerHtmlUpload()">+ नई रेसिपी</button>
+  </div>
+
+  <!-- ऑरेंज आइकॉन बार: किराना, मैरिज (वरमाला), होम राशन, भोग, टेंट हाउस, आराधना की रसोई -->
+  <div class="orange-icon-bar">
+    <div class="o-tile" id="tile-kirana" onclick="openSection('kirana')">
+      <span class="ic-emoji">🛒</span>
+      <span class="ic-lbl">किराना</span>
+    </div>
+
+    <div class="o-tile" id="tile-marriage" onclick="openSection('marriage')">
+      <!-- दूल्हा-दुल्हन वरमाला आइकॉन -->
+      <svg class="ic-svg" viewBox="0 0 64 64" fill="none">
+        <!-- दूल्हा (बाएँ) -->
+        <circle cx="21" cy="20" r="8" fill="#FDBA74"/>
+        <path d="M13 17C14 11 28 11 29 17H13Z" fill="#DC2626"/>
+        <path d="M10 48C10 37 15 32 21 32C27 32 32 37 32 48H10Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+        <!-- दुल्हन (दाएँ) -->
+        <circle cx="43" cy="21" r="7.5" fill="#FDBA74"/>
+        <path d="M35 20C35 12 51 12 51 20L53 33H33L35 20Z" fill="#B91C1C"/>
+        <path d="M32 48C32 37 37 32 43 32C49 32 54 37 54 48H32Z" fill="#EF4444" stroke="#FACC15" stroke-width="2"/>
+        <!-- वरमाला (फूलों की माला) -->
+        <path d="M23 31Q32 41 41 31" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="32" cy="36" r="2.5" fill="#EC4899"/>
+      </svg>
+      <span class="ic-lbl">मैरिज</span>
+    </div>
+
+    <div class="o-tile" id="tile-home" onclick="openSection('home')">
+      <span class="ic-emoji">🏠</span>
+      <span class="ic-lbl">होम राशन</span>
+    </div>
+
+    <div class="o-tile" id="tile-bhog" onclick="openSection('bhog')">
+      <span class="ic-emoji">🙏</span>
+      <span class="ic-lbl">भोग</span>
+    </div>
+
+    <div class="o-tile" id="tile-tent" onclick="openSection('tent')">
+      <span class="ic-emoji">⛺</span>
+      <span class="ic-lbl">टेंट हाउस</span>
+    </div>
+
+    <div class="o-tile" id="tile-rasoi" onclick="openSection('rasoi')">
+      <img src="aradhana_kid_icon.png" class="ic-kid" alt="आराधना की रसोई">
+      <span class="ic-lbl">आराधना की रसोई</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== नीचे का डायनामिक एरिया (क्लिक करने पर ही खुलेगा) ==================== -->
+<div class="dynamic-area">
+
+  <!-- शुरुआती स्थिति: मेन स्क्रीन पर बच्चे की फ़ोटो व आइकॉन गाइड -->
+  <div id="idleHint" class="idle-hint">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <img src="aradhana_kid_icon.png" alt="आराधना की रसोई" style="width:112px;height:112px;border-radius:20px;border:3px solid #f25c19;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+      <div style="font-size:15px;font-weight:800;color:#c2410c;">आराधना की रसोई • वर्ज़न 2 (2.2)</div>
+      <div style="font-size:12px;color:#4b5563;">👆 किसी भी आइकॉन (<b>किराना</b>, <b>मैरिज</b>, <b>होम राशन</b>, <b>भोग</b>, <b>टेंट हाउस</b> या <b>आराधना की रसोई</b>) पर क्लिक करें।</div>
+    </div>
+  </div>
+
+  <!-- 1. आराधना की रसोई (संपूर्ण भारतीय रेसिपी बुक टेम्पलेट — स्क्रीनशॉट 14606444705_y.jpg) -->
+  <div id="panel-rasoi" class="panel-view">
+    <div class="cat-bar" id="recipeCats"></div>
+    <div class="meta-strip">
+      <span id="recipeCount">कुल रेसिपी: 38</span>
+      <span>बोलकर सुनने के लिए रेसिपी खोलें 🔊</span>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+  </div>
+
+  <!-- 2. किराना सामान लिस्ट व रेट -->
+  <div id="panel-kirana" class="panel-view">
+    <div class="tool-card">
+      <div class="tc-head">
+        <div class="tc-title">🛒 किराना सामान लिस्ट व रेट</div>
+        <button class="l-btn l-btn-soft" onclick="openAddModal('kirana')">+ नया आइटम</button>
+      </div>
+      <div class="tc-sub">सामान टिक करें, मात्रा व रेट (₹) भरें (रेट सेव रहेगा) और WhatsApp पर शेयर करें।</div>
+      <div class="ctrl-row">
+        <input type="text" id="kSearch" class="l-input" placeholder="🔍 चीनी, चाय, दाल, तेल खोजें..." style="flex:1;" oninput="renderKirana()">
+        <button class="l-btn l-btn-soft" onclick="clearKirana()">साफ़ करें</button>
+      </div>
+      <div id="kList"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #ede7de;">
+        <div style="font-size:13px;">चयनित: <b id="kCnt" style="color:#ea580c;">0</b> • कुल: <b id="kAmt" style="color:#15803d;">₹0</b></div>
+        <div style="display:flex;gap:6px;">
+          <button class="l-btn l-btn-soft" onclick="previewKirana()">📋 लिस्ट</button>
+          <button class="l-btn l-btn-wa" onclick="shareKirana()">📤 WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. मैरिज (शादी का राशन व मिठाई कैलकुलेटर) -->
+  <div id="panel-marriage" class="panel-view">
+    <div class="tool-card">
+      <div class="tc-head">
+        <div class="tc-title">💍 मैरिज (शादी) राशन कैलकुलेटर</div>
+        <button class="l-btn l-btn-soft" onclick="openAddModal('marriage')">+ नया आइटम</button>
+      </div>
+      <div class="tc-sub">100 आदमियों (या किसी भी संख्या) के लिए मिठाइयाँ, सब्ज़ियाँ, छोले, चीनी, चायपत्ती व पूरा राशन।</div>
+      <div class="ctrl-row">
+        <input type="number" id="mGuests" class="l-input" value="100" min="10" step="10" style="width:92px;" oninput="renderEvent('marriage')">
+        <button class="l-btn l-btn-soft" onclick="setGuests('marriage',100)">100 लोग</button>
+        <button class="l-btn l-btn-soft" onclick="setGuests('marriage',200)">200 लोग</button>
+        <button class="l-btn l-btn-soft" onclick="setGuests('marriage',500)">500 लोग</button>
+        <button class="l-btn l-btn-wa" onclick="shareEvent('marriage')">📤 WhatsApp</button>
+      </div>
+      <div id="mOut"></div>
+    </div>
+  </div>
+
+  <!-- 4. होम राशन (घर के लिए राशन) -->
+  <div id="panel-home" class="panel-view">
+    <div class="tool-card">
+      <div class="tc-head">
+        <div class="tc-title">🏠 होम राशन (घर का मासिक राशन)</div>
+        <button class="l-btn l-btn-soft" onclick="openAddModal('home')">+ नया आइटम</button>
+      </div>
+      <div class="tc-sub">परिवार के सदस्यों के हिसाब से पूरे महीने का राशन, आटा, दाल, चीनी, चाय व तेल।</div>
+      <div class="ctrl-row">
+        <input type="number" id="hGuests" class="l-input" value="4" min="1" style="width:82px;" oninput="renderEvent('home')">
+        <button class="l-btn l-btn-soft" onclick="setGuests('home',4)">4 सदस्य</button>
+        <button class="l-btn l-btn-soft" onclick="setGuests('home',6)">6 सदस्य</button>
+        <button class="l-btn l-btn-soft" onclick="setGuests('home',10)">10 सदस्य</button>
+        <button class="l-btn l-btn-wa" onclick="shareEvent('home')">📤 WhatsApp</button>
+      </div>
+      <div id="hOut"></div>
+    </div>
+  </div>
+
+  <!-- 5. भोग कार्यक्रम -->
+  <div id="panel-bhog" class="panel-view">
+    <div class="tool-card">
+      <div class="tc-head">
+        <div class="tc-title">🙏 भोग कार्यक्रम राशन हिसाब</div>
+        <button class="l-btn l-btn-soft" onclick="openAddModal('bhog')">+ नया आइटम</button>
+      </div>
+      <div class="tc-sub">संगत की संख्या के हिसाब से कड़ाह प्रसाद, पूरी-छोले, चावल, चाय व पत्तल का हिसाब।</div>
+      <div class="ctrl-row">
+        <input type="number" id="bGuests" class="l-input" value="100" min="10" step="10" style="width:92px;" oninput="renderEvent('bhog')">
+        <button class="l-btn l-btn-soft" onclick="setGuests('bhog',100)">100 संगत</button>
+        <button class="l-btn l-btn-soft" onclick="setGuests('bhog',250)">250 संगत</button>
+        <button class="l-btn l-btn-wa" onclick="shareEvent('bhog')">📤 WhatsApp</button>
+      </div>
+      <div id="bOut"></div>
+    </div>
+  </div>
+
+  <!-- 6. टेंट हाउस कैलकुलेटर -->
+  <div id="panel-tent" class="panel-view">
+    <div class="tool-card">
+      <div class="tc-head">
+        <div class="tc-title">⛺ टेंट हाउस सामान व साइज कैलकुलेटर</div>
+        <button class="l-btn l-btn-soft" onclick="openAddModal('tent')">+ नया आइटम</button>
+      </div>
+      <div class="tc-sub">10x10 या किसी भी साइज के टेंट में कुर्सियाँ, मेज, गद्दे, चादर, पर्दे व लाइट का हिसाब।</div>
+      <div class="ctrl-row">
+        <select id="tPreset" class="l-select" style="flex:1;" onchange="applyTentPreset()">
+          <option value="10x10">10 x 10 फीट टेंट (25-30 लोग)</option>
+          <option value="15x15">15 x 15 फीट टेंट (50-60 लोग)</option>
+          <option value="20x30" selected>20 x 30 फीट टेंट (100-150 लोग)</option>
+          <option value="30x45">30 x 45 फीट टेंट (250-300 लोग)</option>
+          <option value="40x60">40 x 60 फीट टेंट (500+ लोग)</option>
+        </select>
+      </div>
+      <div class="ctrl-row">
+        <span style="font-size:12px;color:var(--muted);">चौड़ाई (ft):</span>
+        <input type="number" id="tW" class="l-input" value="20" min="5" style="width:68px;" oninput="renderTent()">
+        <span style="font-size:12px;color:var(--muted);">लंबाई (ft):</span>
+        <input type="number" id="tL" class="l-input" value="30" min="5" style="width:68px;" oninput="renderTent()">
+        <button class="l-btn l-btn-wa" onclick="shareTent()">📤 WhatsApp</button>
+      </div>
+      <div id="tOut"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- रेसिपी विधि व बोलकर सुनने का मॉडल -->
+<div class="modal-bg" id="recipeModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="rmTitle" style="font-size:18px;color:#ea580c;"></strong>
+      <button onclick="closeModal('recipeModal')" style="border:none;background:#eee;border-radius:8px;padding:4px 10px;font-weight:700;">✕</button>
+    </div>
+    <div id="rmMeta" style="font-size:12px;color:#6b7280;margin:4px 0 10px;"></div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:4px;">सामग्री:</div>
+    <div id="rmIng" style="font-size:13px;background:#faf8f5;padding:10px;border-radius:10px;margin-bottom:10px;"></div>
+    <div style="font-size:13px;font-weight:700;margin-bottom:4px;">बनाने की विधि:</div>
+    <div id="rmSteps" style="font-size:13px;line-height:1.55;background:#faf8f5;padding:10px;border-radius:10px;margin-bottom:12px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button onclick="speakRecipe()" style="flex:1;background:#f25c19;color:#fff;border:none;border-radius:10px;padding:10px;font-weight:700;">🔊 बोलकर सुनें</button>
+      <button onclick="stopSpeak()" style="background:#e5e7eb;color:#111;border:none;border-radius:10px;padding:10px 14px;font-weight:700;">⏹ रोकें</button>
+    </div>
+  </div>
+</div>
+
+<!-- नया आइटम जोड़ने का मॉडल -->
+<div class="modal-bg" id="addModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:16px;color:#ea580c;">➕ नया आइटम जोड़ें</strong>
+      <button onclick="closeModal('addModal')" style="border:none;background:#eee;border-radius:8px;padding:4px 10px;font-weight:700;">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <select id="addSec" class="l-select">
+        <option value="kirana">🛒 किराना लिस्ट</option>
+        <option value="marriage">💍 मैरिज (शादी)</option>
+        <option value="home">🏠 होम राशन</option>
+        <option value="bhog">🙏 भोग कार्यक्रम</option>
+        <option value="tent">⛺ टेंट हाउस</option>
+      </select>
+      <input type="text" id="addCat" class="l-input" placeholder="कैटेगरी (जैसे: मिठाइयाँ, मसाले, टेंट)">
+      <input type="text" id="addName" class="l-input" placeholder="आइटम का नाम">
+      <div style="display:flex;gap:6px;">
+        <input type="number" id="addQty" class="l-input" placeholder="मात्रा" step="0.1" style="flex:1;">
+        <input type="text" id="addUnit" class="l-input" placeholder="इकाई" value="किलो" style="flex:1;">
+        <input type="number" id="addRate" class="l-input" placeholder="रेट ₹" style="flex:1;">
+      </div>
+      <button onclick="saveNewItem()" class="l-btn" style="background:#16a34a;">✔ सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="htmlPicker" accept=".html,.htm,text/html" style="display:none;" onchange="handleHtmlPick(this)">
+
+<script>
+const STORE_KEY = "aradhana_rasoi_v2_final";
+
+// 38 संपूर्ण भारतीय रेसिपी
+const INDIAN_RECIPES = [
+  { id: "r1", title: "आलू पराठा", cat: "नाश्ता", emoji: "🫓", time: "25 मिनट", serves: "4 लोग", ing: "गेहूँ का आटा 2 कप, उबले आलू 4, हरी मिर्च 2, हरा धनिया, जीरा, नमक, घी", steps: "1. नरम आटा गूँथ लें।\n2. उबले आलू में मसाले मिलाकर भरावन बनाएँ।\n3. लोई में आलू भरकर बेलें और तवे पर घी लगाकर सुनहरा सेकें।" },
+  { id: "r2", title: "कांदा पोहा", cat: "नाश्ता", emoji: "🥣", time: "15 मिनट", serves: "3 लोग", ing: "पोहा 2 कप, प्याज़ 1, मूंगफली, राई, करी पत्ता, हल्दी, नींबू", steps: "1. पोहा धोकर छान लें।\n2. कड़ाही में मूंगफली तलकर राई, करी पत्ता व प्याज़ भूनें।\n3. पोहा व हल्दी-नमक मिलाकर 3 मिनट ढकें और नींबू डालें।" },
+  { id: "r3", title: "सूजी का उपमा", cat: "नाश्ता", emoji: "🍲", time: "20 मिनट", serves: "3 लोग", ing: "सूजी 1 कप, प्याज़, मटर, राई, उड़द दाल, करी पत्ता, घी, पानी 2.5 कप", steps: "1. सूजी को हल्का भून लें।\n2. तड़के में सब्ज़ियाँ भूनकर गर्म पानी डालें।\n3. सूजी डालकर चलाएँ और गाढ़ा होने पर परोसें।" },
+  { id: "r4", title: "बेसन का चीला", cat: "नाश्ता", emoji: "🥞", time: "15 मिनट", serves: "3 लोग", ing: "बेसन 1.5 कप, बारीक प्याज़, टमाटर, हरा धनिया, अजवाइन, हल्दी, नमक", steps: "1. बेसन में पानी व मसाले मिलाकर घोल तैयार करें।\n2. तवे पर तेल लगाकर घोल फैलाएँ।\n3. दोनों तरफ़ सुनहरा होने तक सेकें।" },
+  { id: "r5", title: "मसाला डोसा", cat: "नाश्ता", emoji: "🌯", time: "30 मिनट", serves: "4 लोग", ing: "डोसा बैटर, आलू मसाला, राई, करी पत्ता, प्याज़, सांभर व नारियल चटनी", steps: "1. गरम तवे पर बैटर पतला फैलाएँ।\n2. बीच में आलू मसाला रखें और किनारों पर तेल डालें।\n3. कुरकुरा होने पर मोड़कर परोसें।" },
+  { id: "r6", title: "रवा इडली", cat: "नाश्ता", emoji: "⚪", time: "25 मिनट", serves: "4 लोग", ing: "सूजी 1 कप, दही 1 कप, इनो 1 पैकेट, राई, करी पत्ता, नमक", steps: "1. सूजी, दही व नमक मिलाकर 15 मिनट रखें।\n2. इनो मिलाकर इडली साँचों में डालें।\n3. 12 मिनट स्टीम करके निकालें।" },
+  { id: "r7", title: "पनीर पराठा", cat: "नाश्ता", emoji: "🫓", time: "25 मिनट", serves: "4 लोग", ing: "कद्दूकस पनीर 200 ग्राम, आटा, हरी मिर्च, धनिया, गरम मसाला, घी", steps: "1. पनीर में मसाले व धनिया मिलाएँ।\n2. आटे की लोई में भरकर बेलें और घी से सेकें।" },
+  { id: "r8", title: "मेथी थेपला", cat: "नाश्ता", emoji: "🥙", time: "20 मिनट", serves: "4 लोग", ing: "गेहूँ का आटा, बेसन, ताज़ी मेथी, दही, हल्दी, तिल, तेल", steps: "1. सभी सामग्री मिलाकर नरम आटा गूँथें।\n2. पतले थेपले बेलकर तवे पर तेल लगाकर सेकें।" },
+  { id: "r9", title: "मूंग दाल चीला", cat: "नाश्ता", emoji: "🥞", time: "20 मिनट", serves: "3 लोग", ing: "भीगी मूंग दाल 1 कप, अदरक, हरी मिर्च, जीरा, पनीर भरावन", steps: "1. दाल पीसकर घोल बनाएँ।\n2. तवे पर फैलाकर सेकें और पनीर भरकर परोसें।" },
+  { id: "r10", title: "साबूदाना खिचड़ी", cat: "नाश्ता", emoji: "🍚", time: "20 मिनट", serves: "3 लोग", ing: "भीगा साबूदाना 1 कप, भुनी मूंगफली, उबले आलू, जीरा, सेंधा नमक, घी", steps: "1. घी में जीरा व आलू भूनें।\n2. साबूदाना, मूंगफली दरदरा पाउडर व नमक मिलाकर 5 मिनट पकाएँ।" },
+
+  { id: "r11", title: "शाही पनीर", cat: "सब्ज़ी और दाल", emoji: "🧀", time: "35 मिनट", serves: "4 लोग", ing: "पनीर 250 ग्राम, टमाटर 3, प्याज़ 2, काजू 12, क्रीम, अदरक-लहसुन, मसाले", steps: "1. प्याज़, टमाटर व काजू उबालकर पीस लें।\n2. मक्खन में मसाले व ग्रेवी भूनें।\n3. पनीर व क्रीम डालकर 5 मिनट पकाएँ।" },
+  { id: "r12", title: "पंजाबी छोले", cat: "सब्ज़ी और दाल", emoji: "🥘", time: "40 मिनट", serves: "5 लोग", ing: "काबुली छोले 250 ग्राम, प्याज़, टमाटर, अदरक, छोले मसाला, अनारदाना", steps: "1. भीगे छोले नरम होने तक उबालें।\n2. प्याज़-टमाटर का मसाला भूनकर छोले डालें और 15 मिनट पकाएँ।" },
+  { id: "r13", title: "दाल मखनी", cat: "सब्ज़ी और दाल", emoji: "🍲", time: "45 मिनट", serves: "5 लोग", ing: "साबुत उड़द 1 कप, राजमा 1/4 कप, मक्खन, टमाटर प्यूरी, क्रीम, कसूरी मेथी", steps: "1. उड़द व राजमा अच्छी तरह उबाल लें।\n2. मक्खन व टमाटर मसाले में डालकर धीमी आँच पर 20 मिनट पकाएँ और क्रीम मिलाएँ।" },
+  { id: "r14", title: "मटर पनीर", cat: "सब्ज़ी और दाल", emoji: "🍛", time: "30 मिनट", serves: "4 लोग", ing: "पनीर 250 ग्राम, हरी मटर 1 कप, प्याज़, टमाटर, अदरक-लहसुन, गरम मसाला", steps: "1. प्याज़-टमाटर की ग्रेवी भूनें।\n2. मटर व पनीर डालकर 10 मिनट पकाएँ।" },
+  { id: "r15", title: "कढ़ाई पनीर", cat: "सब्ज़ी और दाल", emoji: "🥘", time: "30 मिनट", serves: "4 लोग", ing: "पनीर, शिमला मिर्च, प्याज़, टमाटर, साबुत धनिया, जीरा, कसूरी मेथी", steps: "1. शिमला मिर्च व प्याज़ को तेज़ आँच पर भूनें।\n2. टमाटर ग्रेवी और कुटे मसालों के साथ पनीर मिलाएँ।" },
+  { id: "r16", title: "दाल तड़का", cat: "सब्ज़ी और दाल", emoji: "🥣", time: "25 मिनट", serves: "4 लोग", ing: "अरहर दाल 1 कप, टमाटर, प्याज़, लहसुन, जीरा, हींग, साबुत लाल मिर्च, घी", steps: "1. हल्दी-नमक डालकर दाल उबाल लें।\n2. घी में जीरा, लहसुन, हींग व लाल मिर्च का तड़का लगाएँ।" },
+  { id: "r17", title: "राजमा मसाला", cat: "सब्ज़ी और दाल", emoji: "🍛", time: "40 मिनट", serves: "5 लोग", ing: "राजमा 250 ग्राम, प्याज़, टमाटर, अदरक-लहसुन पेस्ट, गरम मसाला", steps: "1. भीगे राजमा उबाल लें।\n2. मसालेदार ग्रेवी में डालकर 15 मिनट गाढ़ा होने तक पकाएँ।" },
+  { id: "r18", title: "आलू गोभी मसाला", cat: "सब्ज़ी और दाल", emoji: "🥦", time: "25 मिनट", serves: "4 लोग", ing: "फूलगोभी, आलू, टमाटर, अदरक, हल्दी, धनिया पाउडर, गरम मसाला", steps: "1. गोभी व आलू को हल्का भून लें।\n2. टमाटर मसाले में डालकर ढककर गलने तक पकाएँ।" },
+  { id: "r19", title: "भिंडी दो प्याज़ा", cat: "सब्ज़ी और दाल", emoji: "🫛", time: "20 मिनट", serves: "4 लोग", ing: "भिंडी 400 ग्राम, प्याज़ 2, टमाटर 1, अमचूर, हल्दी, धनिया पाउडर", steps: "1. भिंडी व चौकोर प्याज़ भून लें।\n2. मसाले मिलाकर 8 मिनट पकाएँ।" },
+  { id: "r20", title: "पालक पनीर", cat: "सब्ज़ी और दाल", emoji: "🥬", time: "30 मिनट", serves: "4 लोग", ing: "पालक 500 ग्राम, पनीर 200 ग्राम, लहसुन, अदरक, हरी मिर्च, क्रीम", steps: "1. पालक उबालकर ठंडे पानी में डालें और पीस लें।\n2. लहसुन-मसाले भूनकर पालक प्यूरी व पनीर मिलाएँ।" },
+  { id: "r21", title: "मिक्स वेज सब्ज़ी", cat: "सब्ज़ी और दाल", emoji: "🥗", time: "30 मिनट", serves: "4 लोग", ing: "गाजर, मटर, बीन्स, गोभी, आलू, पनीर, टमाटर ग्रेवी", steps: "1. सभी सब्ज़ियाँ हल्की तल या भून लें।\n2. मसाला ग्रेवी में मिलाकर पकाएँ।" },
+  { id: "r22", title: "कढ़ी पकौड़ा", cat: "सब्ज़ी और दाल", emoji: "🍲", time: "35 मिनट", serves: "5 लोग", ing: "दही 2 कप, बेसन 1 कप, हल्दी, मेथी दाना, करी पत्ता, साबुत लाल मिर्च", steps: "1. बेसन के पकौड़े तल लें।\n2. दही-बेसन का घोल उबालकर पकौड़े डालें और तड़का लगाएँ।" },
+
+  { id: "r23", title: "जीरा राइस", cat: "चावल और रोटी", emoji: "🍚", time: "20 मिनट", serves: "4 लोग", ing: "बासमती चावल 1.5 कप, घी, जीरा, तेजपत्ता, नमक", steps: "1. चावल 20 मिनट भिगो दें।\n2. घी में जीरा भूनकर चावल व पानी डालकर पकाएँ।" },
+  { id: "r24", title: "वेज बिरयानी", cat: "चावल और रोटी", emoji: "🍛", time: "45 मिनट", serves: "5 लोग", ing: "बासमती चावल, मिक्स सब्ज़ियाँ, दही, बिरयानी मसाला, केसर दूध, पुदीना", steps: "1. मसालेदार सब्ज़ियाँ पकाएँ और चावल 80% उबालें।\n2. परत लगाकर 15 मिनट दम दें।" },
+  { id: "r25", title: "मटर पुलाव", cat: "चावल और रोटी", emoji: "🍚", time: "25 मिनट", serves: "4 लोग", ing: "बासमती चावल, हरी मटर, खड़े मसाले, घी, नमक", steps: "1. घी में खड़े मसाले व मटर भूनें।\n2. चावल व पानी डालकर खिले-खिले पकाएँ।" },
+  { id: "r26", title: "तंदूरी रोटी / नान", cat: "चावल और रोटी", emoji: "🫓", time: "25 मिनट", serves: "4 लोग", ing: "मैदा/आटा, दही, बेकिंग पाउडर, कलौंजी, मक्खन", steps: "1. नरम आटा गूँथकर 1 घंटा रखें।\n2. बेलकर तवे पर सेकें और मक्खन लगाएँ।" },
+  { id: "r27", title: "पूरी और हलवा", cat: "चावल और रोटी", emoji: "🥙", time: "30 मिनट", serves: "4 लोग", ing: "गेहूँ का आटा, सूजी, घी, चीनी, इलायची, काजू-बादाम", steps: "1. सूजी को घी में भूनकर चीनी-पानी से हलवा बनाएँ।\n2. सख्त आटे से गरम-गरम पूरियाँ तलें।" },
+  { id: "r28", title: "लच्छा पराठा", cat: "चावल और रोटी", emoji: "🫓", time: "25 मिनट", serves: "4 लोग", ing: "गेहूँ का आटा, घी, अजवाइन, नमक", steps: "1. रोटी बेलकर घी लगाएँ और परतदार मोड़कर लोई बनाएँ।\n2. बेलकर तवे पर घी से सेकें।" },
+
+  { id: "r29", title: "गुलाब जामुन", cat: "मिठाई", emoji: "🍩", time: "40 मिनट", serves: "6 लोग", ing: "खोया 250 ग्राम, पनीर 50 ग्राम, मैदा 2 चम्मच, चीनी 2 कप, इलायची", steps: "1. खोया व पनीर मसलकर चिकनी गोलियाँ बनाएँ।\n2. धीमी आँच पर तलकर गुनगुनी चाशनी में डालें।" },
+  { id: "r30", title: "बेसन के लड्डू", cat: "मिठाई", emoji: "🟡", time: "35 मिनट", serves: "6 लोग", ing: "मोटा बेसन 2 कप, देसी घी 3/4 कप, बूरा चीनी 1.5 कप, इलायची, बादाम", steps: "1. बेसन को घी में खुशबू आने तक धीमी आँच पर भूनें।\n2. ठंडा होने पर बूरा व इलायची मिलाकर लड्डू बाँधें।" },
+  { id: "r31", title: "गाजर का हलवा", cat: "मिठाई", emoji: "🥕", time: "45 मिनट", serves: "5 लोग", ing: "लाल गाजर 1 किलो, दूध 1 लीटर, खोया 150 ग्राम, चीनी, घी, ड्राई फ्रूट", steps: "1. कद्दूकस गाजर को दूध में पकाएँ।\n2. घी, चीनी व खोया डालकर अच्छी तरह भूनें।" },
+  { id: "r32", title: "चावल की खीर", cat: "मिठाई", emoji: "🥣", time: "40 मिनट", serves: "5 लोग", ing: "फुल क्रीम दूध 1.5 लीटर, चावल 1/3 कप, चीनी, इलायची, काजू, किशमिश", steps: "1. दूध उबालकर भीगे चावल डालें और गाढ़ा होने तक पकाएँ।\n2. चीनी, इलायची व मेवे मिलाएँ।" },
+  { id: "r33", title: "मूंग दाल हलवा", cat: "मिठाई", emoji: "🍯", time: "45 मिनट", serves: "6 लोग", ing: "पीली मूंग दाल 1 कप, देसी घी 1 कप, चीनी 1 कप, दूध, केसर, बादाम", steps: "1. भीगी दाल दरदरी पीसकर घी में सुनहरी भूनें।\n2. गर्म दूध व चीनी डालकर घी छोड़ने तक पकाएँ।" },
+  { id: "r34", title: "जलेबी", cat: "मिठाई", emoji: "🥨", time: "35 मिनट", serves: "5 लोग", ing: "मैदा 1 कप, दही 2 चम्मच, केसर, चीनी 1.5 कप, घी/तेल तलने को", steps: "1. मैदा व दही का घोल बनाकर जलेबी तलें।\n2. गरम चाशनी में 1 मिनट डुबोकर निकालें।" },
+  { id: "r35", title: "मिल्क केक / कलाकंद", cat: "मिठाई", emoji: "⬜", time: "45 मिनट", serves: "6 लोग", ing: "दूध 2 लीटर, नींबू रस 1 चम्मच, चीनी 3/4 कप, घी, इलायची", steps: "1. दूध उबालकर हल्का दानेदार करें और गाढ़ा पकाएँ।\n2. चीनी व घी डालकर जमाएँ और टुकड़े काटें।" },
+  { id: "r36", title: "कड़ाह प्रसाद", cat: "मिठाई", emoji: "🍲", time: "20 मिनट", serves: "6 लोग", ing: "गेहूँ का मोटा आटा 1 कप, देसी घी 1 कप, चीनी 1 कप, पानी 3 कप", steps: "1. घी में आटा सुनहरा भूनें।\n2. उबलती चीनी की चाशनी डालकर घी अलग होने तक चलाएँ।" },
+  { id: "r37", title: "मसाला चाय", cat: "पेय और रायता", emoji: "☕", time: "10 मिनट", serves: "4 लोग", ing: "दूध 2 कप, पानी 1.5 कप, चाय पत्ती 2 चम्मच, चीनी, अदरक, इलायची", steps: "1. पानी में अदरक, इलायची व चाय पत्ती उबालें।\n2. दूध व चीनी डालकर 3 मिनट उबालें और छानें।" },
+  { id: "r38", title: "बूंदी रायता", cat: "पेय और रायता", emoji: "🥛", time: "10 मिनट", serves: "4 लोग", ing: "ताज़ा दही 2 कप, बूंदी 1/2 कप, भुना जीरा पाउडर, काला नमक, हरा धनिया", steps: "1. दही फेंटकर भीगी बूंदी मिलाएँ।\n2. भुना जीरा, काला नमक व धनिया डालकर ठंडा परोसें।" }
+];
+
+const DEFAULT_KIRANA = [
+  { id: "k1", cat: "चाय-चीनी व दूध", name: "चीनी (Sugar)", unit: "किलो", qty: 5, rate: 44, selected: false },
+  { id: "k2", cat: "चाय-चीनी व दूध", name: "चाय पत्ती (Tea)", unit: "किलो", qty: 0.5, rate: 360, selected: false },
+  { id: "k3", cat: "चाय-चीनी व दूध", name: "दूध (Milk)", unit: "लीटर", qty: 5, rate: 64, selected: false },
+  { id: "k4", cat: "चाय-चीनी व दूध", name: "देसी घी", unit: "किलो", qty: 1, rate: 620, selected: false },
+  { id: "k5", cat: "आटा, चावल व छोले", name: "गेहूँ का आटा", unit: "किलो", qty: 10, rate: 36, selected: false },
+  { id: "k6", cat: "आटा, चावल व छोले", name: "काबुली छोले", unit: "किलो", qty: 3, rate: 135, selected: false },
+  { id: "k7", cat: "आटा, चावल व छोले", name: "चावल व दालें", unit: "किलो", qty: 5, rate: 110, selected: false },
+  { id: "k8", cat: "तेल व मसाले", name: "रिफाइंड तेल", unit: "लीटर", qty: 5, rate: 130, selected: false },
+  { id: "k9", cat: "तेल व मसाले", name: "नमक व पिसे मसाले", unit: "किलो", qty: 2, rate: 180, selected: false }
+];
+
+const DEFAULT_EVENTS = {
+  marriage: {
+    title: "💍 मैरिज (शादी) राशन लिस्ट",
+    base: 100,
+    unitLabel: "लोग",
+    items: [
+      { cat: "मिठाइयाँ (100 लोगों के अनुसार)", name: "लड्डू (बेसन / बूंदी)", baseQty: 6, unit: "किलो", rate: 260 },
+      { cat: "मिठाइयाँ (100 लोगों के अनुसार)", name: "गुलाब जामुन", baseQty: 5, unit: "किलो", rate: 280 },
+      { cat: "मिठाइयाँ (100 लोगों के अनुसार)", name: "खोया बर्फी", baseQty: 5, unit: "किलो", rate: 380 },
+      { cat: "मिठाइयाँ (100 लोगों के अनुसार)", name: "जलेबी", baseQty: 4, unit: "किलो", rate: 180 },
+      { cat: "सब्ज़ियाँ व छोले", name: "काबुली छोले", baseQty: 5, unit: "किलो", rate: 135 },
+      { cat: "सब्ज़ियाँ व छोले", name: "पनीर", baseQty: 5, unit: "किलो", rate: 360 },
+      { cat: "सब्ज़ियाँ व छोले", name: "आलू, टमाटर व प्याज़", baseQty: 26, unit: "किलो", rate: 32 },
+      { cat: "चीनी, चायपत्ती व पूरा राशन", name: "चीनी", baseQty: 8, unit: "किलो", rate: 44 },
+      { cat: "चीनी, चायपत्ती व पूरा राशन", name: "चाय पत्ती", baseQty: 0.6, unit: "किलो", rate: 360 },
+      { cat: "चीनी, चायपत्ती व पूरा राशन", name: "दूध, तेल, आटा व चावल", baseQty: 38, unit: "किलो/लीटर", rate: 75 }
+    ]
+  },
+  home: {
+    title: "🏠 होम राशन लिस्ट (मासिक)",
+    base: 4,
+    unitLabel: "सदस्य",
+    items: [
+      { cat: "अनाज व दालें", name: "गेहूँ का आटा", baseQty: 25, unit: "किलो", rate: 36 },
+      { cat: "अनाज व दालें", name: "चावल व दालें", baseQty: 10, unit: "किलो", rate: 115 },
+      { cat: "चाय-चीनी व तेल", name: "चीनी", baseQty: 4, unit: "किलो", rate: 44 },
+      { cat: "चाय-चीनी व तेल", name: "चाय पत्ती", baseQty: 0.5, unit: "किलो", rate: 360 },
+      { cat: "चाय-चीनी व तेल", name: "तेल व घी", baseQty: 5, unit: "लीटर", rate: 160 }
+    ]
+  },
+  bhog: {
+    title: "🙏 भोग कार्यक्रम राशन लिस्ट",
+    base: 100,
+    unitLabel: "संगत",
+    items: [
+      { cat: "कड़ाह प्रसाद व मिठाई", name: "आटा / सूजी (प्रसाद)", baseQty: 4, unit: "किलो", rate: 42 },
+      { cat: "कड़ाह प्रसाद व मिठाई", name: "देसी घी", baseQty: 4.5, unit: "किलो", rate: 620 },
+      { cat: "कड़ाह प्रसाद व मिठाई", name: "चीनी व भोग मिठाई", baseQty: 14, unit: "किलो", rate: 110 },
+      { cat: "लंगर (छोले-पूरी-चाय)", name: "छोले, आलू-टमाटर व आटा", baseQty: 35, unit: "किलो", rate: 55 },
+      { cat: "लंगर (छोले-पूरी-चाय)", name: "चाय पत्ती, दूध व पत्तल", baseQty: 12, unit: "लीटर/पैकेट", rate: 65 }
+    ]
+  }
+};
+
+const DEFAULT_TENT = [
+  { cat: "टेंट व गद्दे", name: "टेंट पाइप व तिरपाल सेट", per100: 1, unit: "सेट", rate: 800 },
+  { cat: "टेंट व गद्दे", name: "गद्दे (Mattresses)", per100: 4, unit: "गद्दे", rate: 80 },
+  { cat: "टेंट व गद्दे", name: "चादरें व कनात (पर्दे)", per100: 6, unit: "नग", rate: 60 },
+  { cat: "कुर्सियाँ व मेज", name: "कुर्सियाँ (Chairs)", per100: 15, unit: "कुर्सी", rate: 15 },
+  { cat: "कुर्सियाँ व मेज", name: "मेज व मेज कवर", per100: 2, unit: "सेट", rate: 140 },
+  { cat: "लाइट व पंखे", name: "LED लाइट व स्टैंड पंखे", per100: 3, unit: "नग", rate: 150 }
+];
+
+let store = loadStore();
+let activeSection = null; // शुरुआत में कोई भी खुला नहीं रहेगा, आइकॉन दबाने पर खुलेगा
+let activeRecipeCat = "सभी";
+let favSet = new Set(store.favs || []);
+let openedRecipe = null;
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.recipes)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    recipes: INDIAN_RECIPES.slice(),
+    favs: [],
+    kirana: DEFAULT_KIRANA.slice(),
+    events: JSON.parse(JSON.stringify(DEFAULT_EVENTS)),
+    tent: DEFAULT_TENT.slice()
+  };
+}
+
+function saveStore() {
+  store.favs = Array.from(favSet);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+function fmt(v) {
+  const n = Math.round(v * 100) / 100;
+  return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, "");
+}
+
+// आइकॉन पर क्लिक करने पर वही फंक्शन खुलेगा
+function openSection(sec) {
+  activeSection = sec;
+  document.getElementById("idleHint").style.display = "none";
+  document.querySelectorAll(".o-tile").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".panel-view").forEach(el => el.classList.remove("active"));
+
+  const tile = document.getElementById("tile-" + sec);
+  const panel = document.getElementById("panel-" + sec);
+  if (tile) tile.classList.add("active");
+  if (panel) panel.classList.add("active");
+
+  if (sec === "rasoi") renderRecipes();
+  else if (sec === "kirana") renderKirana();
+  else if (sec === "tent") renderTent();
+  else renderEvent(sec);
+}
+
+// ऊपर सर्च बॉक्स में टाइप करने पर अपने-आप आराधना की रसोई खुलकर रेसिपी फ़िल्टर करे
+function onSearchInput() {
+  if (activeSection !== "rasoi") {
+    openSection("rasoi");
+  } else {
+    renderRecipes();
+  }
+}
+
+function checkUpdate() {
+  alert("आराधना की रसोई v2.0 • अपडेट लिंक: github.com/tarsemji2024-alt/AradhanaKiRasoi/releases/latest");
+}
+
+// + नई रेसिपी (HTML फ़ाइल चुनकर लोड करना)
+function triggerHtmlUpload() {
+  if (window.AndroidApp && AndroidApp.pickHtmlFile) {
+    AndroidApp.pickHtmlFile();
+  } else {
+    document.getElementById("htmlPicker").click();
+  }
+}
+
+function handleHtmlPick(inp) {
+  const file = inp.files && inp.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => importHtmlRecipes(file.name, e.target.result || "");
+  reader.readAsText(file);
+}
+
+window.onExternalHtmlLoaded = function(fileName, b64) {
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const text = new TextDecoder("utf-8").decode(bytes);
+    importHtmlRecipes(fileName, text);
+  } catch (e) {
+    alert("HTML फ़ाइल पढ़ने में समस्या आई।");
+  }
+};
+
+function importHtmlRecipes(fileName, htmlText) {
+  const doc = new DOMParser().parseFromString(htmlText, "text/html");
+  const blocks = doc.querySelectorAll(".recipe-card, .card, article, .item");
+  let count = 0;
+
+  if (blocks.length > 0) {
+    blocks.forEach((b, i) => {
+      const t = (b.querySelector("h2, h3, .title, .name")?.textContent || "").trim();
+      if (!t) return;
+      const cat = (b.querySelector(".cat, .category, .tag")?.textContent || "नई रेसिपी").trim();
+      const ing = (b.querySelector(".ing, .ingredients")?.textContent || "HTML फ़ाइल में दी गई सामग्री").trim();
+      const steps = (b.querySelector(".steps, .method, p")?.textContent || b.textContent || "").trim();
+      store.recipes.unshift({
+        id: "html_" + Date.now() + "_" + i,
+        title: t,
+        cat: cat,
+        emoji: "🍽️",
+        time: "25 मिनट",
+        serves: "4 लोग",
+        ing: ing,
+        steps: steps
+      });
+      count++;
+    });
+  }
+
+  if (count === 0) {
+    const title = fileName.replace(/\.(html|htm)$/i, "") || "नई HTML रेसिपी";
+    const bodyTxt = (doc.body ? doc.body.innerText : htmlText).trim();
+    store.recipes.unshift({
+      id: "html_" + Date.now(),
+      title: title,
+      cat: "HTML रेसिपी",
+      emoji: "📄",
+      time: "30 मिनट",
+      serves: "4 लोग",
+      ing: "HTML फ़ाइल से लोड की गई सामग्री",
+      steps: bodyTxt || "HTML रेसिपी लोड हो गई है।"
+    });
+    count = 1;
+  }
+
+  activeRecipeCat = "सभी";
+  saveStore();
+  openSection("rasoi");
+  alert("✅ " + count + " नई रेसिपी (" + fileName + ") आराधना की रसोई में जुड़ गई हैं!");
+}
+
+// ==================== आराधना की रसोई (रेसिपी टेम्पलेट) ====================
+function renderRecipes() {
+  const q = (document.getElementById("recipeSearch").value || "").trim().toLowerCase();
+  const mainCats = ["सभी", "पसंदीदा ❤️", "नाश्ता", "सब्ज़ी और दाल", "चावल और रोटी", "मिठाई", "पेय और रायता"];
+  const extra = [...new Set(store.recipes.map(r => r.cat).filter(c => !mainCats.includes(c)))];
+  const allCats = [...mainCats, ...extra];
+
+  document.getElementById("recipeCats").innerHTML = allCats.map(c =>
+    `<div class="cat-chip ${c === activeRecipeCat ? 'active' : ''}" onclick="setRecipeCat('${c.replace(/'/g, "\\'")}')">${c}</div>`
+  ).join("");
+
+  const list = store.recipes.filter(r => {
+    if (activeRecipeCat === "पसंदीदा ❤️" && !favSet.has(r.id)) return false;
+    if (activeRecipeCat !== "सभी" && activeRecipeCat !== "पसंदीदा ❤️" && r.cat !== activeRecipeCat) return false;
+    if (q && !(r.title.toLowerCase().includes(q) || r.ing.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  document.getElementById("recipeCount").innerText = "कुल रेसिपी: " + list.length;
+  document.getElementById("recipeGrid").innerHTML = list.map(r => {
+    const fav = favSet.has(r.id);
+    return `
+      <div class="r-card" onclick="openRecipeDetail('${r.id}')">
+        <div class="r-top">
+          <div class="r-emoji">${r.emoji || "🍲"}</div>
+          <button class="fav-btn" onclick="event.stopPropagation();toggleFav('${r.id}')">${fav ? "❤️" : "🤍"}</button>
+        </div>
+        <div class="r-tag">${r.cat}</div>
+        <div class="r-title">${r.title}</div>
+        <div class="r-foot">⏱ ${r.time} &nbsp;|&nbsp; 👥 ${r.serves}</div>
+      </div>
+    `;
+  }).join("") || `<div style="grid-column:span 2;text-align:center;color:var(--muted);padding:20px;">कोई रेसिपी नहीं मिली।</div>`;
+}
+
+function setRecipeCat(c) {
+  activeRecipeCat = c;
+  renderRecipes();
+}
+
+function toggleFav(id) {
+  if (favSet.has(id)) favSet.delete(id);
+  else favSet.add(id);
+  saveStore();
+  renderRecipes();
+}
+
+function openRecipeDetail(id) {
+  const r = store.recipes.find(x => x.id === id);
+  if (!r) return;
+  openedRecipe = r;
+  document.getElementById("rmTitle").innerText = r.title;
+  document.getElementById("rmMeta").innerText = `${r.cat} • ${r.time} • ${r.serves}`;
+  document.getElementById("rmIng").innerText = r.ing;
+  document.getElementById("rmSteps").innerText = r.steps;
+  document.getElementById("recipeModal").classList.add("open");
+}
+
+function speakRecipe() {
+  if (!openedRecipe || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(`${openedRecipe.title}. सामग्री: ${openedRecipe.ing}. बनाने की विधि: ${openedRecipe.steps}`);
+  u.lang = "hi-IN";
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeak() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+// ==================== किराना ====================
+function renderKirana() {
+  const q = (document.getElementById("kSearch").value || "").trim().toLowerCase();
+  const list = store.kirana.filter(x => !q || x.name.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q));
+  let cnt = 0, amt = 0;
+  store.kirana.forEach(x => {
+    const qv = parseFloat(x.qty) || 0;
+    const rv = parseFloat(x.rate) || 0;
+    if (x.selected && qv > 0) { cnt++; amt += qv * rv; }
+  });
+  document.getElementById("kCnt").innerText = cnt;
+  document.getElementById("kAmt").innerText = "₹" + Math.round(amt);
+
+  document.getElementById("kList").innerHTML = list.map(x => {
+    const sub = (parseFloat(x.qty) || 0) * (parseFloat(x.rate) || 0);
+    return `
+      <div class="k-item ${x.selected ? 'checked' : ''}">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;" onclick="toggleKirana('${x.id}')">
+          <input type="checkbox" ${x.selected ? 'checked' : ''} style="width:18px;height:18px;accent-color:#16a34a;" onclick="event.stopPropagation();toggleKirana('${x.id}')">
+          <div style="min-width:0;">
+            <div style="font-size:13px;font-weight:700;">${x.name}</div>
+            <div style="font-size:11px;color:var(--muted);">${x.cat} (${x.unit})${sub > 0 ? ' • <b>₹' + Math.round(sub) + '</b>' : ''}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <input type="number" step="0.1" value="${x.qty}" style="width:54px;padding:5px;border-radius:8px;border:1px solid #d6cfc4;text-align:center;font-size:12px;"
+            onchange="setKiranaVal('${x.id}','qty',this.value)">
+          <input type="number" step="1" value="${x.rate || ''}" placeholder="रेट₹" style="width:62px;padding:5px;border-radius:8px;border:1px solid #d6cfc4;text-align:right;font-size:12px;"
+            onchange="setKiranaVal('${x.id}','rate',this.value)">
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function toggleKirana(id) {
+  const it = store.kirana.find(x => x.id === id);
+  if (it) { it.selected = !it.selected; saveStore(); renderKirana(); }
+}
+
+function setKiranaVal(id, f, val) {
+  const it = store.kirana.find(x => x.id === id);
+  if (it) {
+    it[f] = parseFloat(val) || 0;
+    if (f === "qty" && it.qty > 0) it.selected = true;
+    saveStore();
+    renderKirana();
+  }
+}
+
+function clearKirana() {
+  store.kirana.forEach(x => x.selected = false);
+  saveStore();
+  renderKirana();
+}
+
+function buildKiranaTxt() {
+  const sel = store.kirana.filter(x => x.selected && (parseFloat(x.qty) || 0) > 0);
+  if (!sel.length) return "";
+  let total = 0;
+  const lines = ["🛒 *किराना सामान लिस्ट — आराधना की रसोई*", ""];
+  sel.forEach((x, i) => {
+    const q = parseFloat(x.qty) || 0;
+    const r = parseFloat(x.rate) || 0;
+    const amt = q * r;
+    total += amt;
+    lines.push(`${i + 1}. ${x.name}: *${fmt(q)} ${x.unit}*${r > 0 ? ' (₹' + r + '/' + x.unit + ' = ₹' + Math.round(amt) + ')' : ''}`);
+  });
+  if (total > 0) lines.push(`\n*कुल अनुमानित खर्च: ₹${Math.round(total)}*`);
+  return lines.join("\n");
+}
+
+function previewKirana() {
+  const t = buildKiranaTxt();
+  if (!t) { alert("पहले कम से कम एक आइटम टिक करें!"); return; }
+  alert(t);
+}
+
+function shareKirana() {
+  const t = buildKiranaTxt();
+  if (!t) { alert("पहले कम से कम एक आइटम टिक करें!"); return; }
+  sendWA(t);
+}
+
+// ==================== मैरिज / होम राशन / भोग ====================
+function setGuests(type, n) {
+  const ids = { marriage: "mGuests", home: "hGuests", bhog: "bGuests" };
+  document.getElementById(ids[type]).value = n;
+  renderEvent(type);
+}
+
+function renderEvent(type) {
+  const ids = { marriage: "mGuests", home: "hGuests", bhog: "bGuests" };
+  const outs = { marriage: "mOut", home: "hOut", bhog: "bOut" };
+  const ev = store.events[type];
+  const g = Math.max(1, parseFloat(document.getElementById(ids[type]).value) || ev.base);
+  const factor = g / ev.base;
+
+  const groups = {};
+  let total = 0;
+  ev.items.forEach((it, idx) => {
+    if (!groups[it.cat]) groups[it.cat] = [];
+    const q = it.baseQty * factor;
+    const amt = q * (parseFloat(it.rate) || 0);
+    total += amt;
+    groups[it.cat].push({ ...it, idx, q, amt });
+  });
+
+  let html = `<div style="font-size:12px;margin-bottom:6px;color:#15803d;"><b>${g} ${ev.unitLabel}</b> का अनुमानित कुल खर्च: <b>₹${Math.round(total)}</b></div>`;
+  for (const cat of Object.keys(groups)) {
+    html += `<div class="cat-strip">${cat}</div><table class="ltbl"><thead><tr><th>आइटम</th><th style="text-align:right">मात्रा</th><th style="text-align:right">रेट ₹</th><th style="text-align:right">राशि</th></tr></thead><tbody>`;
+    for (const r of groups[cat]) {
+      html += `<tr>
+        <td>${r.name}</td>
+        <td class="num">${fmt(r.q)} ${r.unit}</td>
+        <td style="text-align:right"><input type="number" value="${r.rate || ''}" placeholder="₹" onchange="setEventRate('${type}',${r.idx},this.value)"></td>
+        <td class="num">₹${Math.round(r.amt)}</td>
+      </tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+  document.getElementById(outs[type]).innerHTML = html;
+}
+
+function setEventRate(type, idx, val) {
+  store.events[type].items[idx].rate = parseFloat(val) || 0;
+  saveStore();
+  renderEvent(type);
+}
+
+function shareEvent(type) {
+  const ids = { marriage: "mGuests", home: "hGuests", bhog: "bGuests" };
+  const ev = store.events[type];
+  const g = Math.max(1, parseFloat(document.getElementById(ids[type]).value) || ev.base);
+  const factor = g / ev.base;
+  let total = 0;
+  const lines = [`*${ev.title} — आराधना की रसोई*`, `संख्या: *${g} ${ev.unitLabel}*`, ""];
+  ev.items.forEach(it => {
+    const q = it.baseQty * factor;
+    const amt = q * (parseFloat(it.rate) || 0);
+    total += amt;
+    lines.push(`• ${it.name}: *${fmt(q)} ${it.unit}*${amt > 0 ? ' (₹' + Math.round(amt) + ')' : ''}`);
+  });
+  if (total > 0) lines.push(`\n*कुल अनुमानित खर्च: ₹${Math.round(total)}*`);
+  sendWA(lines.join("\n"));
+}
+
+// ==================== टेंट हाउस ====================
+function applyTentPreset() {
+  const p = document.getElementById("tPreset").value.split("x");
+  document.getElementById("tW").value = p[0];
+  document.getElementById("tL").value = p[1];
+  renderTent();
+}
+
+function renderTent() {
+  const w = Math.max(5, parseFloat(document.getElementById("tW").value) || 10);
+  const l = Math.max(5, parseFloat(document.getElementById("tL").value) || 10);
+  const area = w * l;
+  const factor = area / 100;
+
+  let total = 0;
+  let rows = "";
+  store.tent.forEach((it, idx) => {
+    const qty = Math.max(1, Math.ceil(it.per100 * factor));
+    const amt = qty * (parseFloat(it.rate) || 0);
+    total += amt;
+    rows += `<tr>
+      <td>${it.name}</td>
+      <td class="num">${qty} ${it.unit}</td>
+      <td style="text-align:right"><input type="number" value="${it.rate || ''}" placeholder="₹" onchange="setTentRate(${idx},this.value)"></td>
+      <td class="num">₹${Math.round(amt)}</td>
+    </tr>`;
+  });
+
+  document.getElementById("tOut").innerHTML = `
+    <div style="font-size:12px;margin-bottom:6px;color:#c2410c;">टेंट साइज: <b>${w}x${l} ft (${area} वर्ग फुट)</b> • कुल किराया: <b style="color:#15803d;">₹${Math.round(total)}</b></div>
+    <table class="ltbl"><thead><tr><th>टेंट सामान</th><th style="text-align:right">मात्रा</th><th style="text-align:right">किराया ₹</th><th style="text-align:right">राशि</th></tr></thead><tbody>${rows}</tbody></table>
+  `;
+}
+
+function setTentRate(idx, val) {
+  store.tent[idx].rate = parseFloat(val) || 0;
+  saveStore();
+  renderTent();
+}
+
+function shareTent() {
+  const w = Math.max(5, parseFloat(document.getElementById("tW").value) || 10);
+  const l = Math.max(5, parseFloat(document.getElementById("tL").value) || 10);
+  const area = w * l;
+  const factor = area / 100;
+  let total = 0;
+  const lines = [`*⛺ टेंट हाउस सामान लिस्ट — आराधना की रसोई*`, `साइज: *${w}x${l} फीट (${area} वर्ग फुट)*`, ""];
+  store.tent.forEach(it => {
+    const qty = Math.max(1, Math.ceil(it.per100 * factor));
+    const amt = qty * (parseFloat(it.rate) || 0);
+    total += amt;
+    lines.push(`• ${it.name}: *${qty} ${it.unit}*${amt > 0 ? ' (₹' + Math.round(amt) + ')' : ''}`);
+  });
+  if (total > 0) lines.push(`\n*कुल अनुमानित किराया: ₹${Math.round(total)}*`);
+  sendWA(lines.join("\n"));
+}
+
+function sendWA(txt) {
+  if (window.AndroidApp && AndroidApp.shareWhatsApp) {
+    AndroidApp.shareWhatsApp(txt);
+  } else {
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+  }
+}
+
+// नया आइटम जोड़ें
+function openAddModal(sec) {
+  document.getElementById("addSec").value = sec || "kirana";
+  document.getElementById("addModal").classList.add("open");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function saveNewItem() {
+  const sec = document.getElementById("addSec").value;
+  const cat = (document.getElementById("addCat").value || "अन्य").trim();
+  const name = (document.getElementById("addName").value || "").trim();
+  const qty = parseFloat(document.getElementById("addQty").value) || 1;
+  const unit = (document.getElementById("addUnit").value || "किलो").trim();
+  const rate = parseFloat(document.getElementById("addRate").value) || 0;
+  if (!name) { alert("कृपया आइटम का नाम लिखें!"); return; }
+
+  if (sec === "kirana") {
+    store.kirana.unshift({ id: "k_" + Date.now(), cat, name, unit, qty, rate, selected: true });
+  } else if (sec === "tent") {
+    store.tent.push({ cat, name, per100: qty, unit, rate });
+  } else {
+    store.events[sec].items.push({ cat, name, baseQty: qty, unit, rate });
+  }
+  saveStore();
+  document.getElementById("addName").value = "";
+  document.getElementById("addQty").value = "";
+  document.getElementById("addRate").value = "";
+  closeModal("addModal");
+  openSection(sec);
+}
+</script>
+</body>
+</html>
