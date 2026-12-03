@@ -48,7 +48,7 @@ jobs:
           vc_m = re.search(r'versionCode\s*=\s*(\d+)', gradle)
           vn_m = re.search(r'versionName\s*=\s*"([^"]+)"', gradle)
           vc = int(vc_m.group(1)) if vc_m else 2
-          vn = vn_m.group(1) if vn_m else "2.0"
+          vn = vn_m.group(1) if vn_m else "2.2"
 
           vpath = "version.json"
           try:
@@ -91,7 +91,10 @@ jobs:
 
           CREATED=0
           for try in 1 2 3 4; do
-            if gh release create latest AradhanaKiRasoi.apk               --title "आराधना की रसोई v${VN:-$VC} (code ${VC:-0})"               --notes "Latest release (v${VN:-$VC}, versionCode ${VC:-0}) • Commit: ${{ github.sha }}"               --latest; then
+            if gh release create latest AradhanaKiRasoi.apk \
+              --title "आराधना की रसोई v${VN:-$VC} (code ${VC:-0})" \
+              --notes "Latest release (v${VN:-$VC}, versionCode ${VC:-0}) • Commit: ${{ github.sha }}" \
+              --latest; then
               CREATED=1
               break
             fi
