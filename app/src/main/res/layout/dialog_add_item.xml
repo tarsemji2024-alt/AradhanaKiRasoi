@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="10dp">
+
+    <EditText
+        android:id="@+id/add_cat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="श्रेणी (जैसे: मसाले)"
+        android:inputType="text"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/add_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="सामान का नाम"
+        android:inputType="text"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/add_unit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="इकाई (किलो / पैकेट / नग…)"
+        android:inputType="text"
+        android:singleLine="true" />
+
+    <EditText
+        android:id="@+id/add_qty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="मात्रा"
+        android:inputType="numberDecimal" />
+
+    <EditText
+        android:id="@+id/add_rate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="रेट ₹ (चाहें तो)"
+        android:inputType="numberDecimal" />
+</LinearLayout>

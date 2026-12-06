@@ -3,27 +3,39 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-	<uses-permission android:name="android.permission.INTERNET"/>
+
     <queries>
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="आराधना की रसोई"
-        android:theme="@android:style/Theme.Material.NoActionBar">
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
+        <!-- मुख्य स्क्रीन -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- हर आइकन की अपनी स्क्रीन -->
+        <activity android:name=".KiranaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MarriageActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".HomeRationActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".BhogActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TentActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".RecipesActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".RecipeDetailActivity" android:exported="false" />
     </application>
 </manifest>
