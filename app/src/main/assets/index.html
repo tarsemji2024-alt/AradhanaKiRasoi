@@ -410,7 +410,10 @@
       <div class="title-one-line">आराधना की रसोई</div>
       <div class="subtitle-book">संपूर्ण भारतीय रेसिपी बुक<br><b>वर्ज़न 2</b><br><span style="font-size:13px;font-weight:800;">2.2</span></div>
     </div>
-    <button class="btn-update" onclick="checkUpdate()">↻ अपडेट चेक</button>
+    <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+      <button class="btn-update" onclick="checkUpdate()">↻ अपडेट चेक</button>
+      <button class="btn-update" onclick="updatePrices()">💰 नई प्राइस</button>
+    </div>
   </div>
 
   <div class="search-bar-row">
@@ -815,6 +818,52 @@ function onSearchInput() {
   } else {
     renderRecipes();
   }
+}
+
+// 💰 नई प्राइस: GitHub पर रखी prices.json से सारे रेट नाम मिलाकर अपडेट
+const PRICES_URL = "https://raw.githubusercontent.com/tarsemji2024-alt/AradhanaKiRasoi/main/prices.json";
+
+function updatePrices() {
+  if (window.AndroidApp && AndroidApp.fetchPrices) {
+    AndroidApp.fetchPrices(PRICES_URL + "?t=" + Date.now());      // ऐप के अंदर: Java से डाउनलोड
+  } else {
+    fetch(PRICES_URL + "?t=" + Date.now(), { cache: "no-store" })  // ब्राउज़र में
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(applyPrices)
+      .catch(() => window.onPricesFailed());
+  }
+}
+
+window.onPricesLoaded = function(b64) {
+  try {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    applyPrices(JSON.parse(new TextDecoder("utf-8").decode(bytes)));
+  } catch (e) { window.onPricesFailed(); }
+};
+
+window.onPricesFailed = function() {
+  alert("नई प्राइस नहीं आ सकी।\nइंटरनेट चालू करके दोबारा कोशिश करें।");
+};
+
+function applyPrices(data) {
+  const map = (data && data.items) || {};
+  const names = Object.keys(map);
+  if (!names.length) { alert("prices.json में कोई रेट नहीं है।"); return; }
+  if (!confirm("रेट अपडेट (" + (data.updated || "नया") + ")\n" + names.length +
+      " आइटम के नए रेट लगेंगे। आपके हाथ से भरे इन आइटमों के रेट बदल जाएँगे। आगे बढ़ें?")) return;
+  let changed = 0;
+  const apply = it => {
+    const v = parseFloat(map[it.name]);
+    if (!isNaN(v) && v > 0 && it.rate !== v) { it.rate = v; changed++; }
+  };
+  (store.kirana || []).forEach(apply);
+  Object.values(store.events || {}).forEach(ev => (ev.items || []).forEach(apply));
+  (store.tent || []).forEach(apply);
+  saveStore();
+  try { if (activeSection) openSection(activeSection); } catch (e) {}
+  alert("✅ " + changed + " रेट अपडेट हुए।" + (data.note ? "\n\n" + data.note : ""));
 }
 
 function checkUpdate() {

@@ -18,6 +18,8 @@ import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
@@ -91,6 +93,31 @@ public class MainActivity extends Activity {
                 i.setType("*/*");
                 startActivityForResult(i, REQ_PICK_HTML);
             });
+        }
+
+        @JavascriptInterface
+        public void fetchPrices(final String url) {
+            new Thread(() -> {
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setConnectTimeout(10000);
+                    c.setReadTimeout(15000);
+                    c.setRequestProperty("Cache-Control", "no-cache");
+                    if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+                    InputStream in = c.getInputStream();
+                    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                    byte[] buf = new byte[8192];
+                    int n;
+                    while ((n = in.read(buf)) != -1) bos.write(buf, 0, n);
+                    in.close();
+                    final String b64 = Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP);
+                    webView.post(() -> webView.evaluateJavascript(
+                            "if (window.onPricesLoaded) window.onPricesLoaded('" + b64 + "');", null));
+                } catch (Exception e) {
+                    webView.post(() -> webView.evaluateJavascript(
+                            "if (window.onPricesFailed) window.onPricesFailed();", null));
+                }
+            }).start();
         }
 
         @JavascriptInterface
