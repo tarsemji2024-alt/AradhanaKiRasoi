@@ -1,8 +1,8 @@
 {
   "versionCode": 2,
-  "versionName": "2.2",
+  "versionName": "2.0",
   "apkUrl": "https://github.com/tarsemji2024-alt/AradhanaKiRasoi/releases/latest/download/AradhanaKiRasoi.apk",
   "releaseNotes": "वर्ज़न 2.2: बच्चे की फ़ोटो आइकॉन व मेन स्क्रीन पर अपडेट, किराना, मैरिज, होम राशन, भोग व टेंट हाउस।",
   "forceUpdate": false,
-  "notes": "आराधना की रसोई v2.2: किराना लिस्ट (रेट व WhatsApp शेयर), मैरिज, होम राशन, भोग व टेंट हाउस कैलकुलेटर।"
+  "notes": "आराधना की रसोई v2.0: किराना लिस्ट (रेट व WhatsApp शेयर), मैरिज, होम राशन, भोग व टेंट हाउस कैलकुलेटर।"
 }
