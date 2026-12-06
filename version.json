@@ -3,5 +3,6 @@
   "versionName": "4.0",
   "apkUrl": "https://github.com/tarsemji2024-alt/AradhanaKiRasoi/releases/latest/download/AradhanaKiRasoi.apk",
   "releaseNotes": "वर्ज़न 4.0: पूरी ऐप नई बनावट में (हर आइकन की अलग स्क्रीन), किराना में 300+ सामान, 100+ रेसिपी (पंजाबी स्पेशल, स्नैक्स, चटनी-अचार), नई रेसिपी जोड़ना, बोलकर सुनना और 💰 नई प्राइस बटन।",
-  "forceUpdate": false
+  "forceUpdate": false,
+  "notes": "आराधना की रसोई v4.0: किराना लिस्ट (रेट व WhatsApp शेयर), मैरिज, होम राशन, भोग व टेंट हाउस कैलकुलेटर।"
 }
