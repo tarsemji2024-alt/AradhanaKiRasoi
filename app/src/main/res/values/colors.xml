@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="orange1">#FF7722</color>
+    <color name="orange2">#EF5814</color>
+    <color name="orange3">#D9480F</color>
+    <color name="accent">#F25C19</color>
+    <color name="bg">#F6F2EC</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#1E222D</color>
+    <color name="muted">#6B7280</color>
+    <color name="border">#E6DFD5</color>
+    <color name="green">#16A34A</color>
+    <color name="green_soft">#ECFDF3</color>
+    <color name="green_line">#86EFAC</color>
+    <color name="white_soft">#33FFFFFF</color>
+</resources>

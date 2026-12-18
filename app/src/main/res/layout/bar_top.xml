@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_topbar"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/btn_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingBottom="4dp"
+        android:paddingRight="14dp"
+        android:paddingTop="4dp"
+        android:text="←"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/top_title"
+        style="@style/TopTitle"
+        android:text="आराधना की रसोई" />
+
+    <TextView
+        android:id="@+id/btn_top_action"
+        style="@style/TopBtn"
+        android:text="＋ नया" />
+</LinearLayout>
